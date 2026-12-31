@@ -1,0 +1,52 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: { python-version: "3.13" }
+      - run: pip install -r python/requirements.txt ruff==0.17.8
+      - run: ruff format --check --config python/pyproject.toml .
+      - run: ruff check --config python/pyproject.toml .
+      # The tests fail on purpose, so this checks that the right ones do.
+      - run: python3 scripts/check.py python
+
+  javascript:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      - run: npm ci
+        working-directory: javascript
+      - run: npm run lint
+        working-directory: javascript
+      - run: python3 scripts/check.py javascript
+
+  rust:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: cargo fmt --check
+        working-directory: rust
+      - run: cargo clippy --all-targets --locked -- -D warnings
+        working-directory: rust
+      - run: python3 scripts/check.py rust
+
+  commits:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with: { fetch-depth: 0 } # the whole branch, not one commit
+      - uses: crate-ci/committed@v1.1.12

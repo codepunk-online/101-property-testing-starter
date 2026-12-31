@@ -1,0 +1,29 @@
+[tool.pytest.ini_options]
+filterwarnings = ["error"] # a warning nobody acts on hides the next one
+
+[tool.ruff]
+line-length = 100
+src = [".", "python"] # so our own modules sort below the libraries, from either folder
+target-version = "py312"
+
+[tool.ruff.lint]
+select = [
+  "ANN",     # types on the code you're meant to read, so a snippet stands alone
+  "B",       # likely bugs
+  "C901",    # too many branches
+  "E",
+  "F",
+  "I",       # sorted imports
+  "PLR0913", # too many arguments
+  "SIM",
+  "UP",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"test_*.py" = ["ANN"] # @given already says what each input is
+
+[tool.ruff.lint.mccabe]
+max-complexity = 5
+
+[tool.ruff.lint.pylint]
+max-args = 4

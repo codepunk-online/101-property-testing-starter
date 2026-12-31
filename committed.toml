@@ -1,0 +1,5 @@
+style = "conventional"
+subject_length = 50
+line_length = 72
+subject_capitalized = false # conventional style: lower case after the type
+allowed_types = ["feat", "fix", "docs", "style", "refactor", "test", "build", "ci", "chore", "revert"]

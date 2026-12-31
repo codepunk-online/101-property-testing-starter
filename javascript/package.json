@@ -1,0 +1,13 @@
+{
+  "name": "property-testing-starter",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "lint": "biome ci --error-on-warnings ."
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.12",
+    "fast-check": "5.0.1"
+  }
+}

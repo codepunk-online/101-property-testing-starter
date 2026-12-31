@@ -1,0 +1,11 @@
+namespace potion
+
+const FULL: u64 = 100
+
+pub fn drink(health: u64, potion: u64) -> u64 { health + potion }
+
+test "never past full health" (seed: u64, mut random: std.Tape) {
+    let health = random.pick(FULL + 1)
+    let potion = random.pick(FULL + 1)
+    assert drink(health, potion) <= FULL
+}
